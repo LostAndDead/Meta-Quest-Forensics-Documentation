@@ -4,7 +4,7 @@
 
 # Stage 1: Base image.
 ## Start with a base image containing NodeJS so we can build Docusaurus.
-FROM node:lts AS base
+FROM node:22 AS base
 
 ARG ALGOLIA_APP_ID
 ARG ALGOLIA_SEARCH_API_KEY
@@ -15,8 +15,6 @@ ENV ALGOLIA_SEARCH_API_KEY=$ALGOLIA_SEARCH_API_KEY
 ENV ALGOLIA_INDEX_NAME=$ALGOLIA_INDEX_NAME
 ## Disable colour output from yarn to make logs easier to read.
 ENV FORCE_COLOR=0
-## Enable corepack.
-RUN corepack enable
 ## Set the working directory to `/opt/docusaurus`.
 WORKDIR /opt/docusaurus
 
